@@ -295,7 +295,24 @@ export const handleFallbackRequest = async (config) => {
       );
     }
     if (params.date) {
-      list = list.filter((f) => f.departureTime.slice(0, 10) === params.date);
+      const exactMatches = list.filter((f) => f.departureTime.slice(0, 10) === params.date);
+      if (exactMatches.length > 0) {
+        list = exactMatches;
+      } else if (list.length > 0) {
+        // Project recurring daily route schedule onto the user's selected date
+        list = list.map((f) => {
+          const origDep = new Date(f.departureTime);
+          const durationMs = new Date(f.arrivalTime) - origDep;
+          const timePart = f.departureTime.slice(10);
+          const projectedDep = new Date(`${params.date}${timePart}`);
+          const projectedArr = new Date(projectedDep.getTime() + durationMs);
+          return {
+            ...f,
+            departureTime: projectedDep.toISOString(),
+            arrivalTime: projectedArr.toISOString(),
+          };
+        });
+      }
     }
     if (params.sort === 'price_asc') list.sort((a, b) => a.price.economy - b.price.economy);
     else if (params.sort === 'price_desc') list.sort((a, b) => b.price.economy - a.price.economy);
