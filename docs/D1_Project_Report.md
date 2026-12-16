@@ -1,7 +1,8 @@
 # LHPK6019 Full-Stack Development — Assessment 2: Project Report
 **Project Title:** SkyPulse — Distributed Air Travel Booking System  
 **Module Leader:** Zargham Irtza  
-**GitHub Classroom Repository:** `[INSERT YOUR GITHUB CLASSROOM LINK HERE]`  
+**GitHub Repository:** https://github.com/muhammadarslanchaudhry-mac/skypulse  
+**Live Frontend URL:** https://skypulse-atbs.vercel.app  
 **YouTube Demonstration Video (Unlisted):** `[INSERT YOUR UNLISTED YOUTUBE VIDEO LINK HERE]`  
 
 ---
