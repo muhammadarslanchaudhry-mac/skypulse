@@ -99,7 +99,8 @@ export default function HomePage() {
                 <PlaneTakeoff className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                 <input
                   type="text"
-                  placeholder="City or code (e.g. LHR)"
+                  list="airport-suggestions"
+                  placeholder="City or code (e.g. Lahore, LHR)"
                   value={filters.origin}
                   onChange={(e) => setFilters({ ...filters, origin: e.target.value })}
                   className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
@@ -113,12 +114,24 @@ export default function HomePage() {
                 <PlaneLanding className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                 <input
                   type="text"
-                  placeholder="City or code (e.g. DXB)"
+                  list="airport-suggestions"
+                  placeholder="City or code (e.g. Dubai, DXB)"
                   value={filters.destination}
                   onChange={(e) => setFilters({ ...filters, destination: e.target.value })}
                   className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
               </div>
+              <datalist id="airport-suggestions">
+                <option value="Lahore">LHE — Allama Iqbal International</option>
+                <option value="Dubai">DXB — Dubai International</option>
+                <option value="London">LHR — Heathrow Airport</option>
+                <option value="Islamabad">ISB — Islamabad International</option>
+                <option value="Karachi">KHI — Jinnah International</option>
+                <option value="Jeddah">JED — King Abdulaziz International</option>
+                <option value="New York">JFK — John F. Kennedy Intl</option>
+                <option value="Manchester">MAN — Manchester Airport</option>
+                <option value="Istanbul">IST — Istanbul Airport</option>
+              </datalist>
             </div>
 
             <div>
@@ -176,7 +189,7 @@ export default function HomePage() {
             Available Flights ({flights.length})
           </h2>
           <div className="flex gap-2">
-            {['LHR', 'DXB', 'JFK', 'ISB'].map((code) => (
+            {['LHE', 'LHR', 'DXB', 'ISB', 'KHI'].map((code) => (
               <button
                 key={code}
                 type="button"
