@@ -88,7 +88,7 @@ classDiagram
 A multi-layered testing strategy was implemented covering **Unit**, **Integration**, **Component**, **System**, and **Usability** testing.
 
 ### 3.1 Automated Testing (Unit & Integration)
-Backend tests use **Jest**, **Supertest**, and **`mongodb-memory-server`** (an ephemeral in-memory MongoDB instance ensuring deterministic, isolated runs without polluting production data). Frontend components are tested using **Vitest** and **React Testing Library**.
+Backend tests use **Jest**, **Supertest**, and **`mongodb-memory-server`** (an ephemeral in-memory MongoDB instance ensuring deterministic, isolated runs without polluting production data). All **11 backend tests across 2 suites** (`bookingHelpers.test.js` and `api.test.js`) and **2 frontend component test files** (`FlightCard.test.jsx` and `SeatMap.test.jsx` via **Vitest** and **React Testing Library**) passed with zero errors, alongside **ESLint** static analysis.
 
 **Selected Backend Unit Test (`backend/tests/unit/bookingHelpers.test.js`):**
 ```javascript
