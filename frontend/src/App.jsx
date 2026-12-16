@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import FlightDetailPage from './pages/FlightDetailPage';
@@ -14,9 +15,9 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="min-h-screen flex flex-col bg-slate-50">
+        <div className="min-h-screen flex flex-col bg-white">
           <Navbar />
-          <div className="flex-1">
+          <main className="flex-1">
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/flights/:id" element={<FlightDetailPage />} />
@@ -40,7 +41,8 @@ export default function App() {
                 }
               />
             </Routes>
-          </div>
+          </main>
+          <Footer />
         </div>
       </BrowserRouter>
     </AuthProvider>
