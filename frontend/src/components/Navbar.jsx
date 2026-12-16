@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Plane, LogOut, User, Menu, X } from 'lucide-react';
+import { Plane, Radio, Ticket, ShieldCheck, LogOut, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import socket from '../services/socket';
 
@@ -8,7 +8,6 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [wsConnected, setWsConnected] = useState(socket.connected);
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onConnect = () => setWsConnected(true);
@@ -24,66 +23,68 @@ export default function Navbar() {
 
   const handleLogout = () => {
     logout();
-    setMobileOpen(false);
     navigate('/');
   };
 
   const navLinkClass = ({ isActive }) =>
-    `px-3.5 py-2 rounded-md text-sm font-medium transition-colors ${
+    `px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ${
       isActive
-        ? 'bg-navy-50 text-navy-900'
-        : 'text-navy-600 hover:text-navy-900 hover:bg-navy-50'
+        ? 'bg-brand-50 text-brand-700'
+        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <nav className="container-page h-16 md:h-[72px] flex items-center justify-between gap-6">
-        <Link to="/" className="flex items-center gap-2.5 group shrink-0">
-          <div className="w-9 h-9 rounded-lg bg-navy-900 flex items-center justify-center shadow-sm group-hover:bg-navy-800 transition-colors">
-            <Plane className="w-5 h-5 text-skyBrand-200 -rotate-12" />
-          </div>
-          <span className="text-lg font-bold tracking-[0.18em] text-navy-900">
-            SKYPULSE
-          </span>
-        </Link>
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="flex items-center gap-6">
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+              <Plane className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="font-bold text-lg tracking-tight text-slate-900">SkyPulse</span>
+              <span className="hidden sm:inline-block ml-1.5 text-xs font-medium text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">
+                Air Booking
+              </span>
+            </div>
+          </Link>
 
-        <div className="hidden lg:flex items-center gap-1">
-          <NavLink to="/" className={navLinkClass}>
-            Home
-          </NavLink>
-          <a
-            href="/#search"
-            className="px-3.5 py-2 rounded-md text-sm font-medium text-navy-600 hover:text-navy-900 hover:bg-navy-50 transition-colors"
-          >
-            Book Flights
-          </a>
-          <NavLink to="/live-board" className={navLinkClass}>
-            Live Board
-          </NavLink>
-          {user && (
-            <NavLink to="/my-bookings" className={navLinkClass}>
-              My Bookings
+          <nav className="hidden md:flex items-center gap-1">
+            <NavLink to="/" className={navLinkClass}>
+              <Plane className="w-4 h-4" />
+              Search Flights
             </NavLink>
-          )}
-          {user?.role === 'admin' && (
-            <NavLink to="/admin" className={navLinkClass}>
-              Admin Panel
+            <NavLink to="/live-board" className={navLinkClass}>
+              <Radio className="w-4 h-4" />
+              Live Board
             </NavLink>
-          )}
+            {user && (
+              <NavLink to="/my-bookings" className={navLinkClass}>
+                <Ticket className="w-4 h-4" />
+                My Bookings
+              </NavLink>
+            )}
+            {user?.role === 'admin' && (
+              <NavLink to="/admin" className={navLinkClass}>
+                <ShieldCheck className="w-4 h-4" />
+                Admin Panel
+              </NavLink>
+            )}
+          </nav>
         </div>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="flex items-center gap-3">
           <div
             title={wsConnected ? 'Real-time WebSocket sync active' : 'Reconnecting WebSocket...'}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${
+            className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${
               wsConnected
-                ? 'bg-skyBrand-50 text-skyBrand-700 border-skyBrand-100'
-                : 'bg-navy-50 text-navy-600 border-navy-200'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                : 'bg-amber-50 text-amber-700 border-amber-200'
             }`}
           >
             <span
               className={`w-2 h-2 rounded-full ${
-                wsConnected ? 'bg-skyBrand-500 animate-pulse' : 'bg-navy-400'
+                wsConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
               }`}
             />
             {wsConnected ? 'Live Sync' : 'Offline'}
@@ -91,105 +92,41 @@ export default function Navbar() {
 
           {user ? (
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-navy-50 rounded-lg text-sm">
-                <User className="w-4 h-4 text-navy-600" />
-                <span className="font-medium text-navy-900">{user.name}</span>
+              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-lg text-sm">
+                <User className="w-4 h-4 text-slate-500" />
+                <span className="font-medium text-slate-800">{user.name}</span>
                 {user.role === 'admin' && (
-                  <span className="text-[10px] uppercase tracking-wider font-bold bg-navy-900 text-white px-1.5 py-0.5 rounded">
+                  <span className="text-[10px] uppercase tracking-wider font-bold bg-indigo-600 text-white px-1.5 py-0.5 rounded">
                     Admin
                   </span>
                 )}
               </div>
               <button
                 onClick={handleLogout}
-                className="btn btn-ghost text-navy-700 hover:text-red-600"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition-colors"
               >
                 <LogOut className="w-4 h-4" />
-                Logout
+                <span className="hidden sm:inline">Logout</span>
               </button>
             </div>
           ) : (
             <div className="flex items-center gap-2">
-              <Link to="/login" className="btn btn-ghost">
-                Login
+              <Link
+                to="/login"
+                className="px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 transition-colors"
+              >
+                Sign In
               </Link>
-              <Link to="/register" className="btn btn-primary">
-                Sign Up
+              <Link
+                to="/register"
+                className="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition-colors"
+              >
+                Register
               </Link>
             </div>
           )}
         </div>
-
-        <button
-          type="button"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden p-2 rounded-lg text-navy-700 hover:bg-navy-50"
-          aria-label="Toggle Menu"
-        >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </nav>
-
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-line bg-white px-4 py-4 space-y-2">
-          <NavLink
-            to="/"
-            onClick={() => setMobileOpen(false)}
-            className="block px-3 py-2 rounded-md text-sm font-medium text-navy-700 hover:bg-navy-50"
-          >
-            Home
-          </NavLink>
-          <NavLink
-            to="/live-board"
-            onClick={() => setMobileOpen(false)}
-            className="block px-3 py-2 rounded-md text-sm font-medium text-navy-700 hover:bg-navy-50"
-          >
-            Live Board
-          </NavLink>
-          {user && (
-            <NavLink
-              to="/my-bookings"
-              onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 rounded-md text-sm font-medium text-navy-700 hover:bg-navy-50"
-            >
-              My Bookings
-            </NavLink>
-          )}
-          {user?.role === 'admin' && (
-            <NavLink
-              to="/admin"
-              onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 rounded-md text-sm font-medium text-navy-700 hover:bg-navy-50"
-            >
-              Admin Panel
-            </NavLink>
-          )}
-          <div className="pt-2 border-t border-line flex gap-2">
-            {user ? (
-              <button onClick={handleLogout} className="btn btn-outline w-full">
-                Logout ({user.name})
-              </button>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="btn btn-outline flex-1"
-                >
-                  Login
-                </Link>
-                <Link
-                  to="/register"
-                  onClick={() => setMobileOpen(false)}
-                  className="btn btn-primary flex-1"
-                >
-                  Sign Up
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
-      )}
+      </div>
     </header>
   );
 }
